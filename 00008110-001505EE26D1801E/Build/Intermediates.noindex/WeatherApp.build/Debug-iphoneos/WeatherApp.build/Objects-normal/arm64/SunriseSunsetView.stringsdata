@@ -1,0 +1,40 @@
+{
+  "source": "/Users/afterxleep/Developer/weatherapp/WeatherApp/Views/SunriseSunsetView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "SUNSET",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 11
+        }
+      },
+      {
+        "comment": "",
+        "key": "SUNRISE",
+        "location": {
+          "startingColumn": 38,
+          "startingLine": 11
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sunrise",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 33
+        }
+      },
+      {
+        "comment": "",
+        "key": "Sunset",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 37
+        }
+      }
+    ]
+  },
+  "version": 1
+}

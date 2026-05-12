@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>logFormatVersion</key>
+	<integer>12</integer>
+	<key>logs</key>
+	<dict>
+		<key>66BC47E3-FE57-4D40-AA01-3700E0F05DEF</key>
+		<dict>
+			<key>className</key>
+			<string>IDECommandLineBuildLog</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
+			<key>fileName</key>
+			<string>66BC47E3-FE57-4D40-AA01-3700E0F05DEF.xcactivitylog</string>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>S</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>0</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>0</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>WeatherApp project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>WeatherApp</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Building project WeatherApp with scheme WeatherApp and configuration Debug</string>
+			<key>timeStartedRecording</key>
+			<real>798380962.90316296</real>
+			<key>timeStoppedRecording</key>
+			<real>798380963.43295598</real>
+			<key>title</key>
+			<string>Building project WeatherApp with scheme WeatherApp and configuration Debug</string>
+			<key>uniqueIdentifier</key>
+			<string>66BC47E3-FE57-4D40-AA01-3700E0F05DEF</string>
+		</dict>
+		<key>93CC31F9-A8AB-491A-A771-D1C0046575EC</key>
+		<dict>
+			<key>className</key>
+			<string>IDECommandLineBuildLog</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
+			<key>fileName</key>
+			<string>93CC31F9-A8AB-491A-A771-D1C0046575EC.xcactivitylog</string>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>S</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>0</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>0</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>WeatherApp project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>WeatherApp</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Building project WeatherApp with scheme WeatherApp and configuration Debug</string>
+			<key>timeStartedRecording</key>
+			<real>798380880.33219099</real>
+			<key>timeStoppedRecording</key>
+			<real>798380887.05910003</real>
+			<key>title</key>
+			<string>Building project WeatherApp with scheme WeatherApp and configuration Debug</string>
+			<key>uniqueIdentifier</key>
+			<string>93CC31F9-A8AB-491A-A771-D1C0046575EC</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

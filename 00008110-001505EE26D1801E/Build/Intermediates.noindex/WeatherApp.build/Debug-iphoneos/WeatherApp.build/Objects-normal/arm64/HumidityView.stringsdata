@@ -1,0 +1,32 @@
+{
+  "source": "/Users/afterxleep/Developer/weatherapp/WeatherApp/Views/HumidityView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "HUMIDITY",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 9
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld%%",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 22
+        }
+      },
+      {
+        "comment": "",
+        "key": "The dew point is %@ right now.",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 30
+        }
+      }
+    ]
+  },
+  "version": 1
+}

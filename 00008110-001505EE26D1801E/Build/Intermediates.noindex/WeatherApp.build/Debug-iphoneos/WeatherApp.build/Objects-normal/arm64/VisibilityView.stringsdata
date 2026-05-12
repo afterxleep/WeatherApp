@@ -1,0 +1,16 @@
+{
+  "source": "/Users/afterxleep/Developer/weatherapp/WeatherApp/Views/VisibilityView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "VISIBILITY",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 8
+        }
+      }
+    ]
+  },
+  "version": 1
+}

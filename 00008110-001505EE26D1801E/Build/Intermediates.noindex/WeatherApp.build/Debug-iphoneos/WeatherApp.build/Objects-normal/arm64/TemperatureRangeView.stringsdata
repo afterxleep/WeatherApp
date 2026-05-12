@@ -1,0 +1,32 @@
+{
+  "source": "/Users/afterxleep/Developer/weatherapp/WeatherApp/Views/TemperatureRangeView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "FEELS LIKE",
+        "location": {
+          "startingColumn": 19,
+          "startingLine": 9
+        }
+      },
+      {
+        "comment": "",
+        "key": "↑%lld°",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 29
+        }
+      },
+      {
+        "comment": "",
+        "key": "↓%lld°",
+        "location": {
+          "startingColumn": 65,
+          "startingLine": 29
+        }
+      }
+    ]
+  },
+  "version": 1
+}
