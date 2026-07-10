@@ -11,6 +11,7 @@ struct VisibilityView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
                 .padding(.bottom, 10)
+                .accessibilityIdentifier("weather.visibility.title")
 
             Rectangle()
                 .fill(.white.opacity(0.15))
@@ -21,17 +22,20 @@ struct VisibilityView: View {
                 Text(formattedVisibility)
                     .font(.system(size: 36, weight: .light, design: .rounded))
                     .foregroundStyle(.white)
+                    .accessibilityIdentifier("weather.visibility.value")
 
                 Text(visibilityDescription)
                     .font(.system(size: 14, weight: .regular, design: .rounded))
                     .foregroundStyle(.white.opacity(0.6))
                     .lineSpacing(2)
+                    .accessibilityIdentifier("weather.visibility.description")
             }
             .padding(16)
 
             Spacer(minLength: 0)
         }
         .background(.ultraThinMaterial.opacity(0.5), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityIdentifier("weather.visibility.card")
     }
 
     private var formattedVisibility: String {

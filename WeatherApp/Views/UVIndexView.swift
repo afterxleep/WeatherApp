@@ -11,6 +11,7 @@ struct UVIndexView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
                 .padding(.bottom, 10)
+                .accessibilityIdentifier("weather.uv.title")
 
             Rectangle()
                 .fill(.white.opacity(0.15))
@@ -22,26 +23,32 @@ struct UVIndexView: View {
                     Text("\(Int(uvIndex.rounded()))")
                         .font(.system(size: 36, weight: .light, design: .rounded))
                         .foregroundStyle(.white)
+                        .accessibilityIdentifier("weather.uv.value")
 
                     Text(uvCategory)
                         .font(.system(size: 20, weight: .semibold, design: .rounded))
                         .foregroundStyle(.white)
+                        .accessibilityIdentifier("weather.uv.category")
                 }
 
                 // UV Gauge
                 UVGauge(value: min(uvIndex / 11.0, 1.0))
                     .frame(height: 6)
+                    .accessibilityIdentifier("weather.uv.gauge")
+                    .accessibilityValue("\(Int(uvIndex.rounded()))")
 
                 Text(uvDescription)
                     .font(.system(size: 14, weight: .regular, design: .rounded))
                     .foregroundStyle(.white.opacity(0.6))
                     .lineSpacing(2)
+                    .accessibilityIdentifier("weather.uv.description")
             }
             .padding(16)
 
             Spacer(minLength: 0)
         }
         .background(.ultraThinMaterial.opacity(0.5), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityIdentifier("weather.uv.card")
     }
 
     private var uvCategory: String {

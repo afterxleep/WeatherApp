@@ -19,11 +19,13 @@ struct CurrentTemperatureView: View {
                 .shadow(color: iconGlow.opacity(0.6), radius: 20)
                 .shadow(color: iconGlow.opacity(0.3), radius: 40)
                 .padding(.bottom, 8)
+                .accessibilityIdentifier("weather.current.icon")
 
             Text(cityName)
                 .font(.system(size: 32, weight: .semibold, design: .rounded))
                 .foregroundStyle(.white.opacity(0.9))
                 .padding(.bottom, 2)
+                .accessibilityIdentifier("weather.current.cityName")
 
             // Giant gradient temperature
             Text(temperature)
@@ -31,24 +33,30 @@ struct CurrentTemperatureView: View {
                 .foregroundStyle(temperatureGradient)
                 .shadow(color: tempGlow.opacity(0.4), radius: 30)
                 .padding(.vertical, -12)
+                .accessibilityIdentifier("weather.current.temperature")
 
             Text(condition)
                 .font(.system(size: 18, weight: .medium, design: .rounded))
                 .foregroundStyle(.white.opacity(0.7))
                 .padding(.bottom, 4)
+                .accessibilityIdentifier("weather.current.condition")
 
             HStack(spacing: 12) {
                 Label(high, systemImage: "arrow.up")
                     .font(.system(size: 16, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white.opacity(0.6))
+                    .accessibilityIdentifier("weather.current.high")
                 Label(low, systemImage: "arrow.down")
                     .font(.system(size: 16, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white.opacity(0.45))
+                    .accessibilityIdentifier("weather.current.low")
             }
             .labelStyle(.titleAndIcon)
+            .accessibilityIdentifier("weather.current.highLow")
         }
         .padding(.top, 24)
         .padding(.bottom, 8)
+        .accessibilityIdentifier("weather.current.card")
     }
 
     /// Normalize displayed temp to Fahrenheit for consistent color mapping

@@ -15,20 +15,25 @@ struct CityContentView: View {
                 ProgressView()
                     .tint(.white)
                     .scaleEffect(1.5)
+                    .accessibilityIdentifier("weather.loading.indicator.\(data.city.id.uuidString)")
                 Text("Loading weather...")
                     .font(.system(size: 15, weight: .medium, design: .rounded))
                     .foregroundStyle(.white.opacity(0.6))
+                    .accessibilityIdentifier("weather.loading.text.\(data.city.id.uuidString)")
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .accessibilityIdentifier("weather.loadingState.\(data.city.id.uuidString)")
         } else if data.error != nil {
             VStack(spacing: 20) {
                 Image(systemName: "cloud.bolt")
                     .font(.system(size: 56, weight: .light))
                     .foregroundStyle(.white.opacity(0.5))
                     .symbolEffect(.pulse)
+                    .accessibilityIdentifier("weather.error.icon.\(data.city.id.uuidString)")
                 Text("Unable to load weather")
                     .font(.system(size: 18, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white.opacity(0.8))
+                    .accessibilityIdentifier("weather.error.title.\(data.city.id.uuidString)")
                 Button {
                     log.info("Tap: retry fetch for \(data.city.name, privacy: .public)")
                     Task { await viewModel.fetchWeather(for: data.city) }
@@ -40,9 +45,11 @@ struct CityContentView: View {
                         .padding(.vertical, 10)
                         .glassEffect(.regular.interactive(), in: .capsule)
                 }
+                .accessibilityIdentifier("weather.error.retryButton.\(data.city.id.uuidString)")
             }
             .padding(32)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .accessibilityIdentifier("weather.errorState.\(data.city.id.uuidString)")
         } else {
             contentView
         }
@@ -115,12 +122,14 @@ struct CityContentView: View {
                         .font(.system(size: 12, weight: .medium, design: .rounded))
                         .foregroundStyle(.white.opacity(0.25))
                         .padding(.top, 12)
+                        .accessibilityIdentifier("weather.attribution.\(data.city.id.uuidString)")
                 }
                 .padding(.horizontal, 20)
 
                 Spacer(minLength: 100)
             }
         }
+        .accessibilityIdentifier("weather.scrollView.\(data.city.id.uuidString)")
         .refreshable {
             log.info("Pull-to-refresh for \(data.city.name, privacy: .public)")
             await viewModel.fetchWeather(for: data.city)

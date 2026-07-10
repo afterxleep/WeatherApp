@@ -20,6 +20,7 @@ struct MainWeatherView: View {
                     compactLayout
                 }
             }
+            .accessibilityIdentifier(useSidePanel ? "main.ipadLandscape" : "main.compact")
             .onAppear {
                 log.info("MainWeatherView appeared size=\(Int(geo.size.width), privacy: .public)x\(Int(geo.size.height), privacy: .public) layout=\(useSidePanel ? "iPadLandscape" : "compact", privacy: .public)")
             }
@@ -35,6 +36,7 @@ struct MainWeatherView: View {
     private var compactLayout: some View {
         CompactWeatherLayout()
             .environmentObject(viewModel)
+            .accessibilityIdentifier("main.compactLayout")
     }
 
     // MARK: - iPad Landscape (sidebar + detail)
@@ -42,6 +44,7 @@ struct MainWeatherView: View {
     private var iPadLandscapeLayout: some View {
         iPadSidePanelLayout()
             .environmentObject(viewModel)
+            .accessibilityIdentifier("main.ipadSidePanelLayout")
     }
 }
 
@@ -117,6 +120,9 @@ struct CompactWeatherLayout: View {
                     .frame(width: 32, height: 32)
                     .background(.ultraThinMaterial.opacity(0.6), in: .circle)
             }
+            .accessibilityIdentifier("main.compact.unitToggle")
+            .accessibilityLabel("Temperature unit")
+            .accessibilityValue(viewModel.useCelsius ? "Celsius" : "Fahrenheit")
 
             Spacer()
 
@@ -129,8 +135,12 @@ struct CompactWeatherLayout: View {
                             height: index == viewModel.selectedCityIndex ? 8 : 6
                         )
                         .animation(.spring(response: 0.3, dampingFraction: 0.7), value: viewModel.selectedCityIndex)
+                        .accessibilityIdentifier("main.compact.pageIndicator.\(index)")
+                        .accessibilityLabel("City page \(index + 1)")
+                        .accessibilityValue(index == viewModel.selectedCityIndex ? "Selected" : "Not selected")
                 }
             }
+            .accessibilityIdentifier("main.compact.pageIndicators")
 
             Spacer()
 
@@ -144,12 +154,15 @@ struct CompactWeatherLayout: View {
                     .frame(width: 32, height: 32)
                     .background(.ultraThinMaterial.opacity(0.6), in: .circle)
             }
+            .accessibilityIdentifier("main.compact.openCitySearch")
+            .accessibilityLabel("Open city search")
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
         .background(.ultraThinMaterial.opacity(0.4), in: .capsule)
         .padding(.horizontal, 24)
         .padding(.bottom, 12)
+        .accessibilityIdentifier("main.compact.toolbar")
     }
 
     private var swipeGesture: some Gesture {
@@ -221,6 +234,7 @@ struct iPadSidePanelLayout: View {
                 Text("Weather")
                     .font(.system(size: 28, weight: .bold, design: .rounded))
                     .foregroundStyle(.white)
+                    .accessibilityIdentifier("main.sidebar.title")
                 Spacer()
                 Button {
                     log.info("Tap: unit toggle (sidebar)")
@@ -234,6 +248,9 @@ struct iPadSidePanelLayout: View {
                         .frame(width: 32, height: 32)
                         .background(.ultraThinMaterial.opacity(0.6), in: .circle)
                 }
+                .accessibilityIdentifier("main.sidebar.unitToggle")
+                .accessibilityLabel("Temperature unit")
+                .accessibilityValue(viewModel.useCelsius ? "Celsius" : "Fahrenheit")
                 Button {
                     log.info("Tap: open search (sidebar)")
                     viewModel.setShowSearch(true, source: "sidebar")
@@ -244,6 +261,8 @@ struct iPadSidePanelLayout: View {
                         .frame(width: 32, height: 32)
                         .background(.ultraThinMaterial.opacity(0.6), in: .circle)
                 }
+                .accessibilityIdentifier("main.sidebar.openCitySearch")
+                .accessibilityLabel("Open city search")
             }
             .padding(.horizontal, 20)
             .padding(.top, 24)
@@ -272,13 +291,16 @@ struct iPadSidePanelLayout: View {
                                 } label: {
                                     Label("Delete", systemImage: "trash")
                                 }
+                                .accessibilityIdentifier("main.sidebar.deleteCity.\(city.id.uuidString)")
                             }
                         }
+                        .accessibilityIdentifier("main.sidebar.cityRow.\(city.id.uuidString)")
                     }
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
             }
+            .accessibilityIdentifier("main.sidebar.cityList")
 
             Spacer(minLength: 0)
 
@@ -286,8 +308,10 @@ struct iPadSidePanelLayout: View {
                 .font(.system(size: 11, weight: .medium, design: .rounded))
                 .foregroundStyle(.white.opacity(0.25))
                 .padding(.bottom, 16)
+                .accessibilityIdentifier("main.sidebar.attribution")
         }
         .background(.ultraThinMaterial.opacity(0.4))
+        .accessibilityIdentifier("main.sidebar")
         .overlay(alignment: .trailing) {
             Rectangle()
                 .fill(.white.opacity(0.08))
@@ -331,11 +355,13 @@ struct SidebarCityRow: View {
                     .font(.system(size: 18, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white)
                     .lineLimit(1)
+                    .accessibilityIdentifier("main.sidebar.cityRow.name.\(city.id.uuidString)")
                 if let data {
                     Text(data.currentCondition)
                         .font(.system(size: 12, weight: .medium, design: .rounded))
                         .foregroundStyle(.white.opacity(0.55))
                         .lineLimit(1)
+                        .accessibilityIdentifier("main.sidebar.cityRow.condition.\(city.id.uuidString)")
                 }
             }
             Spacer(minLength: 8)
@@ -344,9 +370,11 @@ struct SidebarCityRow: View {
                     Image(systemName: WeatherIcon.sfSymbol(for: data.weatherCode, isNight: !data.isDay))
                         .font(.system(size: 18))
                         .symbolRenderingMode(.multicolor)
+                        .accessibilityIdentifier("main.sidebar.cityRow.icon.\(city.id.uuidString)")
                     Text(data.currentTemp(useCelsius: useCelsius))
                         .font(.system(size: 28, weight: .thin, design: .rounded))
                         .foregroundStyle(.white)
+                        .accessibilityIdentifier("main.sidebar.cityRow.temperature.\(city.id.uuidString)")
                 }
             }
         }
@@ -361,6 +389,9 @@ struct SidebarCityRow: View {
                 .strokeBorder(.white.opacity(isSelected ? 0.35 : 0.08), lineWidth: 1)
         }
         .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("main.sidebar.cityRow.card.\(city.id.uuidString)")
+        .accessibilityValue(isSelected ? "Selected" : "Not selected")
     }
 }
 

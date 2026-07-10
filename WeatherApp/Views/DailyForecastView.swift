@@ -11,30 +11,34 @@ struct DailyForecastView: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 14)
                 .padding(.bottom, 10)
+                .accessibilityIdentifier("weather.daily.title")
 
             Rectangle()
                 .fill(.white.opacity(0.15))
                 .frame(height: 0.5)
                 .padding(.horizontal, 20)
 
-            ForEach(items) { item in
+            ForEach(Array(items.enumerated()), id: \.offset) { index, item in
                 VStack(spacing: 0) {
                     HStack(spacing: 0) {
                         Text(item.dayString)
                             .font(.system(size: 20, weight: .semibold, design: .rounded))
                             .foregroundStyle(.white)
                             .frame(width: 60, alignment: .leading)
+                            .accessibilityIdentifier("weather.daily.day.\(index)")
 
                         Image(systemName: item.iconName)
                             .font(.system(size: 22))
                             .foregroundStyle(.white)
                             .symbolRenderingMode(.multicolor)
                             .frame(width: 36)
+                            .accessibilityIdentifier("weather.daily.icon.\(index)")
 
                         Text("\(Int(item.temperatureMin.rounded()))°")
                             .font(.system(size: 18, weight: .medium, design: .rounded))
                             .foregroundStyle(.white.opacity(0.45))
                             .frame(width: 36, alignment: .trailing)
+                            .accessibilityIdentifier("weather.daily.low.\(index)")
 
                         TemperatureBarView(
                             low: item.temperatureMin,
@@ -44,16 +48,20 @@ struct DailyForecastView: View {
                         )
                         .frame(height: 5)
                         .padding(.horizontal, 10)
+                        .accessibilityIdentifier("weather.daily.temperatureBar.\(index)")
 
                         Text("\(Int(item.temperatureMax.rounded()))°")
                             .font(.system(size: 18, weight: .semibold, design: .rounded))
                             .foregroundStyle(.white)
                             .frame(width: 36, alignment: .leading)
+                            .accessibilityIdentifier("weather.daily.high.\(index)")
                     }
                     .padding(.horizontal, 20)
                     .padding(.vertical, 12)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("weather.daily.item.\(index)")
 
-                    if item.id != items.last?.id {
+                    if index != items.indices.last {
                         Rectangle()
                             .fill(.white.opacity(0.1))
                             .frame(height: 0.5)
@@ -63,6 +71,7 @@ struct DailyForecastView: View {
             }
         }
         .background(.ultraThinMaterial.opacity(0.5), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityIdentifier("weather.daily.card")
     }
 }
 

@@ -38,6 +38,7 @@ struct CitySearchView: View {
                     Text("Weather")
                         .font(.system(size: 34, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
+                        .accessibilityIdentifier("citySearch.title")
                     Spacer()
                     Button {
                         log.info("Tap: close search")
@@ -50,10 +51,13 @@ struct CitySearchView: View {
                             .frame(width: 30, height: 30)
                             .glassEffect(.regular.interactive(), in: .circle)
                     }
+                    .accessibilityIdentifier("citySearch.closeButton")
+                    .accessibilityLabel("Close city search")
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 60)
                 .padding(.bottom, 16)
+                .accessibilityIdentifier("citySearch.header")
 
                 // Search bar
                 HStack(spacing: 10) {
@@ -67,6 +71,7 @@ struct CitySearchView: View {
                         .onChange(of: searchVM.searchText) {
                             searchVM.search()
                         }
+                        .accessibilityIdentifier("citySearch.searchField")
                     if !searchVM.searchText.isEmpty {
                         Button {
                             log.info("Tap: clear search text")
@@ -76,6 +81,8 @@ struct CitySearchView: View {
                                 .font(.system(size: 18))
                                 .foregroundStyle(.white.opacity(0.35))
                         }
+                        .accessibilityIdentifier("citySearch.clearSearchButton")
+                        .accessibilityLabel("Clear search")
                     }
                 }
                 .padding(.horizontal, 14)
@@ -83,11 +90,13 @@ struct CitySearchView: View {
                 .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .padding(.horizontal, 20)
                 .padding(.bottom, 16)
+                .accessibilityIdentifier("citySearch.searchBar")
 
                 if searchVM.isSearching {
                     Spacer()
                     ProgressView()
                         .tint(.white)
+                        .accessibilityIdentifier("citySearch.loadingIndicator")
                     Spacer()
                 } else if !searchVM.results.isEmpty {
                     ScrollView {
@@ -109,29 +118,37 @@ struct CitySearchView: View {
                                             Text(result.name)
                                                 .font(.system(size: 18, weight: .semibold, design: .rounded))
                                                 .foregroundStyle(.white)
+                                                .accessibilityIdentifier("citySearch.result.name.\(result.id)")
                                             Text(result.displayName)
                                                 .font(.system(size: 13, weight: .regular, design: .rounded))
                                                 .foregroundStyle(.white.opacity(0.45))
+                                                .accessibilityIdentifier("citySearch.result.displayName.\(result.id)")
                                         }
                                         Spacer()
                                         if alreadyAdded {
                                             Image(systemName: "checkmark.circle.fill")
                                                 .font(.system(size: 22))
                                                 .foregroundStyle(.green.opacity(0.6))
+                                                .accessibilityIdentifier("citySearch.result.status.\(result.id)")
                                         } else {
                                             Image(systemName: "plus.circle.fill")
                                                 .font(.system(size: 22))
                                                 .foregroundStyle(.white.opacity(0.3))
+                                                .accessibilityIdentifier("citySearch.result.status.\(result.id)")
                                         }
                                     }
                                     .padding(.horizontal, 16)
                                     .padding(.vertical, 14)
                                     .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                                 }
+                                .accessibilityIdentifier("citySearch.resultRow.\(result.id)")
+                                .accessibilityLabel(result.displayName)
+                                .accessibilityValue(alreadyAdded ? "Already added" : "Not added")
                             }
                         }
                         .padding(.horizontal, 20)
                     }
+                    .accessibilityIdentifier("citySearch.resultsList")
                 } else if searchVM.searchText.count >= 2 {
                     Spacer()
                     VStack(spacing: 12) {
@@ -141,7 +158,9 @@ struct CitySearchView: View {
                         Text("No results found")
                             .font(.system(size: 16, weight: .medium, design: .rounded))
                             .foregroundStyle(.white.opacity(0.3))
+                            .accessibilityIdentifier("citySearch.noResultsText")
                     }
+                    .accessibilityIdentifier("citySearch.noResultsState")
                     Spacer()
                 } else {
                     // Saved cities
@@ -167,17 +186,22 @@ struct CitySearchView: View {
                                         } label: {
                                             Label("Delete", systemImage: "trash")
                                         }
+                                        .accessibilityIdentifier("citySearch.savedCity.delete.\(city.id.uuidString)")
                                     }
                                 }
+                                .accessibilityIdentifier("citySearch.savedCityRow.\(city.id.uuidString)")
                             }
                         }
                         .padding(.horizontal, 20)
                     }
+                    .accessibilityIdentifier("citySearch.savedCitiesList")
                 }
 
                 Spacer(minLength: 0)
             }
+            .accessibilityIdentifier("citySearch.content")
         }
+        .accessibilityIdentifier("citySearch.screen")
     }
 }
 
@@ -192,11 +216,13 @@ struct SavedCityCard: View {
                 Text(city.name)
                     .font(.system(size: 26, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white)
+                    .accessibilityIdentifier("citySearch.savedCity.name.\(city.id.uuidString)")
 
                 if let data {
                     Text(data.currentCondition)
                         .font(.system(size: 14, weight: .medium, design: .rounded))
                         .foregroundStyle(.white.opacity(0.55))
+                        .accessibilityIdentifier("citySearch.savedCity.condition.\(city.id.uuidString)")
                 }
 
                 if let data {
@@ -207,6 +233,7 @@ struct SavedCityCard: View {
                     .font(.system(size: 12, weight: .medium, design: .rounded))
                     .foregroundStyle(.white.opacity(0.4))
                     .labelStyle(.titleAndIcon)
+                    .accessibilityIdentifier("citySearch.savedCity.highLow.\(city.id.uuidString)")
                 }
             }
 
@@ -218,10 +245,12 @@ struct SavedCityCard: View {
                     Image(systemName: WeatherIcon.sfSymbol(for: data.weatherCode, isNight: !data.isDay))
                         .font(.system(size: 28))
                         .symbolRenderingMode(.multicolor)
+                        .accessibilityIdentifier("citySearch.savedCity.icon.\(city.id.uuidString)")
 
                     Text(data.currentTemp(useCelsius: useCelsius))
                         .font(.system(size: 48, weight: .thin, design: .rounded))
                         .foregroundStyle(.white)
+                        .accessibilityIdentifier("citySearch.savedCity.temperature.\(city.id.uuidString)")
                 }
             }
         }
@@ -252,6 +281,8 @@ struct SavedCityCard: View {
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("citySearch.savedCity.card.\(city.id.uuidString)")
     }
 
     private var cardGradient: [Color] {

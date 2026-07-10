@@ -13,6 +13,7 @@ struct WindView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
                 .padding(.bottom, 10)
+                .accessibilityIdentifier("weather.wind.title")
 
             Rectangle()
                 .fill(.white.opacity(0.15))
@@ -25,14 +26,18 @@ struct WindView: View {
                         Text(speed)
                             .font(.system(size: 34, weight: .light, design: .rounded))
                             .foregroundStyle(.white)
+                            .accessibilityIdentifier("weather.wind.speed")
                         Text(windCategory)
                             .font(.system(size: 14, weight: .medium, design: .rounded))
                             .foregroundStyle(.white.opacity(0.55))
+                            .accessibilityIdentifier("weather.wind.category")
                     }
                     Spacer()
                     // Compass
                     WindCompassView(direction: direction)
                         .frame(width: 96, height: 96)
+                        .accessibilityIdentifier("weather.wind.compass")
+                        .accessibilityValue(direction)
                 }
 
                 Rectangle()
@@ -44,9 +49,11 @@ struct WindView: View {
                         Text("Gusts")
                             .font(.system(size: 13, weight: .medium, design: .rounded))
                             .foregroundStyle(.white.opacity(0.55))
+                            .accessibilityIdentifier("weather.wind.gustsLabel")
                         Text(gusts)
                             .font(.system(size: 22, weight: .regular, design: .rounded))
                             .foregroundStyle(.white)
+                            .accessibilityIdentifier("weather.wind.gusts")
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -54,16 +61,20 @@ struct WindView: View {
                         Text("Direction")
                             .font(.system(size: 13, weight: .medium, design: .rounded))
                             .foregroundStyle(.white.opacity(0.55))
+                            .accessibilityIdentifier("weather.wind.directionLabel")
                         Text(direction)
                             .font(.system(size: 22, weight: .regular, design: .rounded))
                             .foregroundStyle(.white)
+                            .accessibilityIdentifier("weather.wind.direction")
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
+                .accessibilityIdentifier("weather.wind.details")
             }
             .padding(16)
         }
         .background(.ultraThinMaterial.opacity(0.5), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityIdentifier("weather.wind.card")
     }
 
     private var windCategory: String {
@@ -98,6 +109,7 @@ struct WindCompassView: View {
                     .rotationEffect(-compassAngle(for: dir))
                     .offset(y: -36)
                     .rotationEffect(compassAngle(for: dir))
+                    .accessibilityIdentifier("weather.wind.compassMark.\(dir)")
             }
 
             // Direction arrow
@@ -112,6 +124,7 @@ struct WindCompassView: View {
                 .fill(.white.opacity(0.6))
                 .frame(width: 5, height: 5)
         }
+        .accessibilityIdentifier("weather.wind.compassFace")
     }
 
     private var arrowDegrees: Double {

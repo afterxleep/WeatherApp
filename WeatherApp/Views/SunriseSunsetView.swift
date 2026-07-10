@@ -14,6 +14,7 @@ struct SunriseSunsetView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
                 .padding(.bottom, 10)
+                .accessibilityIdentifier("weather.sun.title")
 
             Rectangle()
                 .fill(.white.opacity(0.15))
@@ -24,34 +25,42 @@ struct SunriseSunsetView: View {
                 Text(isDay ? sunset : sunrise)
                     .font(.system(size: 36, weight: .light, design: .rounded))
                     .foregroundStyle(.white)
+                    .accessibilityIdentifier(isDay ? "weather.sun.nextSunset" : "weather.sun.nextSunrise")
 
                 // Sun arc
                 SunArcView(progress: sunProgress)
                     .frame(height: 60)
+                    .accessibilityIdentifier("weather.sun.arc")
+                    .accessibilityValue("\(Int((sunProgress * 100).rounded()))%")
 
                 HStack {
                     Text("Sunrise")
                         .font(.system(size: 13, weight: .medium, design: .rounded))
                         .foregroundStyle(.white.opacity(0.55))
+                        .accessibilityIdentifier("weather.sun.sunriseLabel")
                     Spacer()
                     Text("Sunset")
                         .font(.system(size: 13, weight: .medium, design: .rounded))
                         .foregroundStyle(.white.opacity(0.55))
+                        .accessibilityIdentifier("weather.sun.sunsetLabel")
                 }
 
                 HStack {
                     Text(sunrise)
                         .font(.system(size: 15, weight: .semibold, design: .rounded))
                         .foregroundStyle(.white.opacity(0.8))
+                        .accessibilityIdentifier("weather.sun.sunrise")
                     Spacer()
                     Text(sunset)
                         .font(.system(size: 15, weight: .semibold, design: .rounded))
                         .foregroundStyle(.white.opacity(0.8))
+                        .accessibilityIdentifier("weather.sun.sunset")
                 }
             }
             .padding(16)
         }
         .background(.ultraThinMaterial.opacity(0.5), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityIdentifier("weather.sun.card")
     }
 }
 

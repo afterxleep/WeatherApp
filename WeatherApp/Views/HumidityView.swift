@@ -12,6 +12,7 @@ struct HumidityView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
                 .padding(.bottom, 10)
+                .accessibilityIdentifier("weather.humidity.title")
 
             Rectangle()
                 .fill(.white.opacity(0.15))
@@ -22,21 +23,26 @@ struct HumidityView: View {
                 Text("\(humidity)%")
                     .font(.system(size: 36, weight: .light, design: .rounded))
                     .foregroundStyle(.white)
+                    .accessibilityIdentifier("weather.humidity.value")
 
                 // Humidity arc gauge
                 HumidityGauge(value: Double(humidity) / 100.0)
                     .frame(height: 6)
+                    .accessibilityIdentifier("weather.humidity.gauge")
+                    .accessibilityValue("\(humidity)%")
 
                 Text("The dew point is \(dewPoint) right now.")
                     .font(.system(size: 14, weight: .regular, design: .rounded))
                     .foregroundStyle(.white.opacity(0.6))
                     .lineSpacing(2)
+                    .accessibilityIdentifier("weather.humidity.description")
             }
             .padding(16)
 
             Spacer(minLength: 0)
         }
         .background(.ultraThinMaterial.opacity(0.5), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityIdentifier("weather.humidity.card")
     }
 }
 

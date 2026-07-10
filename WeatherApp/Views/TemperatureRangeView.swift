@@ -12,6 +12,7 @@ struct TemperatureRangeView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
                 .padding(.bottom, 10)
+                .accessibilityIdentifier("weather.feelsLike.title")
 
             Rectangle()
                 .fill(.white.opacity(0.15))
@@ -23,12 +24,14 @@ struct TemperatureRangeView: View {
                     Text(feelsLike)
                         .font(.system(size: 36, weight: .light, design: .rounded))
                         .foregroundStyle(.white)
+                        .accessibilityIdentifier("weather.feelsLike.value")
 
                     // Delta indicator
                     if let delta = temperatureDelta {
                         Text(delta > 0 ? "↑\(abs(delta))°" : "↓\(abs(delta))°")
                             .font(.system(size: 16, weight: .semibold, design: .rounded))
                             .foregroundStyle(delta > 0 ? Color(red: 1.0, green: 0.6, blue: 0.3) : Color(red: 0.4, green: 0.75, blue: 1.0))
+                            .accessibilityIdentifier("weather.feelsLike.delta")
                     }
                 }
 
@@ -36,12 +39,14 @@ struct TemperatureRangeView: View {
                     .font(.system(size: 14, weight: .regular, design: .rounded))
                     .foregroundStyle(.white.opacity(0.6))
                     .lineSpacing(2)
+                    .accessibilityIdentifier("weather.feelsLike.description")
             }
             .padding(16)
 
             Spacer(minLength: 0)
         }
         .background(.ultraThinMaterial.opacity(0.5), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityIdentifier("weather.feelsLike.card")
     }
 
     private var temperatureDelta: Int? {

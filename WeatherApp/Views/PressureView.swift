@@ -11,6 +11,7 @@ struct PressureView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
                 .padding(.bottom, 10)
+                .accessibilityIdentifier("weather.pressure.title")
 
             Rectangle()
                 .fill(.white.opacity(0.15))
@@ -22,25 +23,31 @@ struct PressureView: View {
                     Text(String(format: "%.2f", inHg))
                         .font(.system(size: 36, weight: .light, design: .rounded))
                         .foregroundStyle(.white)
+                        .accessibilityIdentifier("weather.pressure.value")
                     Text("inHg")
                         .font(.system(size: 16, weight: .medium, design: .rounded))
                         .foregroundStyle(.white.opacity(0.55))
+                        .accessibilityIdentifier("weather.pressure.unit")
                 }
 
                 // Pressure gauge arc
                 PressureGauge(value: normalizedPressure)
                     .frame(height: 6)
+                    .accessibilityIdentifier("weather.pressure.gauge")
+                    .accessibilityValue(String(format: "%.2f inHg", inHg))
 
                 Text(pressureDescription)
                     .font(.system(size: 14, weight: .regular, design: .rounded))
                     .foregroundStyle(.white.opacity(0.6))
                     .lineSpacing(2)
+                    .accessibilityIdentifier("weather.pressure.description")
             }
             .padding(16)
 
             Spacer(minLength: 0)
         }
         .background(.ultraThinMaterial.opacity(0.5), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityIdentifier("weather.pressure.card")
     }
 
     private var inHg: Double {

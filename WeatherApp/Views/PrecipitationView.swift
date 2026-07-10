@@ -11,6 +11,7 @@ struct PrecipitationView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 14)
                 .padding(.bottom, 10)
+                .accessibilityIdentifier("weather.precipitation.title")
 
             Rectangle()
                 .fill(.white.opacity(0.15))
@@ -22,6 +23,7 @@ struct PrecipitationView: View {
                 Text(precipSummary)
                     .font(.system(size: 18, weight: .medium, design: .rounded))
                     .foregroundStyle(.white)
+                    .accessibilityIdentifier("weather.precipitation.summary")
 
                 // Bar chart for next 12 hours
                 HStack(alignment: .bottom, spacing: 4) {
@@ -30,19 +32,26 @@ struct PrecipitationView: View {
                             RoundedRectangle(cornerRadius: 3, style: .continuous)
                                 .fill(barColor(for: item.precipitationProbability))
                                 .frame(width: barWidth, height: barHeight(for: item.precipitationProbability))
+                                .accessibilityIdentifier("weather.precipitation.bar.\(index)")
 
                             Text(item.timeString)
                                 .font(.system(size: 9, weight: .medium, design: .rounded))
                                 .foregroundStyle(.white.opacity(0.45))
+                                .accessibilityIdentifier("weather.precipitation.time.\(index)")
                         }
                         .frame(maxWidth: .infinity)
+                        .accessibilityElement(children: .contain)
+                        .accessibilityIdentifier("weather.precipitation.item.\(index)")
+                        .accessibilityValue("\(item.precipitationProbability)%")
                     }
                 }
                 .frame(height: 80)
+                .accessibilityIdentifier("weather.precipitation.chart")
             }
             .padding(16)
         }
         .background(.ultraThinMaterial.opacity(0.5), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityIdentifier("weather.precipitation.card")
     }
 
     private var next12Hours: [HourlyForecastItem] {
