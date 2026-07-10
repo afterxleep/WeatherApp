@@ -57,7 +57,6 @@ struct CitySearchView: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 60)
                 .padding(.bottom, 16)
-                .accessibilityIdentifier("citySearch.header")
 
                 // Search bar
                 HStack(spacing: 10) {
@@ -90,7 +89,6 @@ struct CitySearchView: View {
                 .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .padding(.horizontal, 20)
                 .padding(.bottom, 16)
-                .accessibilityIdentifier("citySearch.searchBar")
 
                 if searchVM.isSearching {
                     Spacer()
@@ -167,16 +165,36 @@ struct CitySearchView: View {
                     ScrollView {
                         LazyVStack(spacing: 12) {
                             ForEach(Array(weatherVM.cities.enumerated()), id: \.element.id) { index, city in
-                                SavedCityCard(
-                                    city: city,
-                                    data: weatherVM.weatherData[city.id],
-                                    useCelsius: weatherVM.useCelsius
-                                )
-                                .onTapGesture {
-                                    log.info("Tap: saved city '\(city.name, privacy: .public)' index=\(index, privacy: .public)")
-                                    weatherVM.setSelectedCityIndex(index, source: "savedList")
-                                    weatherVM.setShowSearch(false, source: "savedListTap")
-                                    dismiss()
+                                ZStack(alignment: .topTrailing) {
+                                    SavedCityCard(
+                                        city: city,
+                                        data: weatherVM.weatherData[city.id],
+                                        useCelsius: weatherVM.useCelsius
+                                    )
+                                    .onTapGesture {
+                                        log.info("Tap: saved city '\(city.name, privacy: .public)' index=\(index, privacy: .public)")
+                                        weatherVM.setSelectedCityIndex(index, source: "savedList")
+                                        weatherVM.setShowSearch(false, source: "savedListTap")
+                                        dismiss()
+                                    }
+
+                                    if weatherVM.cities.count > 1 {
+                                        Button(role: .destructive) {
+                                            log.info("Tap: delete city '\(city.name, privacy: .public)' index=\(index, privacy: .public)")
+                                            withAnimation { weatherVM.removeCity(at: index) }
+                                        } label: {
+                                            Image(systemName: "trash")
+                                                .font(.system(size: 15, weight: .semibold))
+                                                .foregroundStyle(.white.opacity(0.75))
+                                                .frame(width: 44, height: 44)
+                                                .glassEffect(.regular.interactive(), in: .circle)
+                                        }
+                                        .buttonStyle(.plain)
+                                        .padding(.top, 12)
+                                        .padding(.trailing, 12)
+                                        .accessibilityIdentifier("citySearch.savedCity.deleteButton.\(city.id.uuidString)")
+                                        .accessibilityLabel("Remove \(city.name)")
+                                    }
                                 }
                                 .contextMenu {
                                     if weatherVM.cities.count > 1 {
@@ -199,9 +217,7 @@ struct CitySearchView: View {
 
                 Spacer(minLength: 0)
             }
-            .accessibilityIdentifier("citySearch.content")
         }
-        .accessibilityIdentifier("citySearch.screen")
     }
 }
 

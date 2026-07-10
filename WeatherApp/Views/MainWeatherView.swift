@@ -20,7 +20,6 @@ struct MainWeatherView: View {
                     compactLayout
                 }
             }
-            .accessibilityIdentifier(useSidePanel ? "main.ipadLandscape" : "main.compact")
             .onAppear {
                 log.info("MainWeatherView appeared size=\(Int(geo.size.width), privacy: .public)x\(Int(geo.size.height), privacy: .public) layout=\(useSidePanel ? "iPadLandscape" : "compact", privacy: .public)")
             }
@@ -36,7 +35,6 @@ struct MainWeatherView: View {
     private var compactLayout: some View {
         CompactWeatherLayout()
             .environmentObject(viewModel)
-            .accessibilityIdentifier("main.compactLayout")
     }
 
     // MARK: - iPad Landscape (sidebar + detail)
@@ -162,7 +160,6 @@ struct CompactWeatherLayout: View {
         .background(.ultraThinMaterial.opacity(0.4), in: .capsule)
         .padding(.horizontal, 24)
         .padding(.bottom, 12)
-        .accessibilityIdentifier("main.compact.toolbar")
     }
 
     private var swipeGesture: some Gesture {
