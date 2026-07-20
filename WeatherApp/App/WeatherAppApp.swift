@@ -18,7 +18,7 @@ struct WeatherAppApp: App {
                         .environmentObject(viewModel)
                         .transition(.opacity)
                 } else {
-                    DemoLoginView(state: $loginState) {
+                    DemoLoginView(state: loginState) {
                         AppLogger.app.info("Demo login completed")
                     }
                     .transition(.opacity)
@@ -32,8 +32,13 @@ struct WeatherAppApp: App {
 }
 
 struct DemoLoginView: View {
-    @Binding var state: DemoLoginState
+    @State private var state: DemoLoginState
     let onAuthenticated: () -> Void
+
+    init(state: DemoLoginState, onAuthenticated: @escaping () -> Void) {
+        _state = State(initialValue: state)
+        self.onAuthenticated = onAuthenticated
+    }
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @FocusState private var focusedField: Field?
