@@ -1,5 +1,40 @@
 import Foundation
 
+enum DemoLoginValidationError: Equatable {
+    case invalidEmail
+    case missingPassword
+
+    var message: String {
+        switch self {
+        case .invalidEmail: "Enter a valid email address to continue."
+        case .missingPassword: "Enter your password to continue."
+        }
+    }
+}
+
+struct DemoLoginState {
+    var email: String = "demo@weather.app"
+    var password: String = ""
+    private(set) var isAuthenticated = false
+
+    init(email: String = "demo@weather.app", password: String = "") {
+        self.email = email
+        self.password = password
+    }
+
+    mutating func submit() -> DemoLoginValidationError? {
+        guard Self.isValidEmail(email) else { return .invalidEmail }
+        guard !password.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return .missingPassword }
+        isAuthenticated = true
+        return nil
+    }
+
+    static func isValidEmail(_ email: String) -> Bool {
+        let parts = email.trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "@", omittingEmptySubsequences: false)
+        return parts.count == 2 && !parts[0].isEmpty && parts[1].contains(".") && !parts[1].hasPrefix(".") && !parts[1].hasSuffix(".")
+    }
+}
+
 struct City: Identifiable, Codable, Equatable, Hashable {
     let id: UUID
     let name: String
