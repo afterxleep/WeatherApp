@@ -32,11 +32,11 @@ struct WeatherAppApp: App {
 }
 
 struct DemoLoginView: View {
-    @Binding private var state: DemoLoginState
+    @State private var state: DemoLoginState
     let onAuthenticated: () -> Void
 
-    init(state: Binding<DemoLoginState>, onAuthenticated: @escaping () -> Void) {
-        _state = state
+    init(state: DemoLoginState, onAuthenticated: @escaping () -> Void) {
+        _state = State(initialValue: state)
         self.onAuthenticated = onAuthenticated
     }
 
