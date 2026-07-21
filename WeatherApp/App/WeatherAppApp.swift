@@ -56,10 +56,6 @@ struct DemoLoginView: View {
                     hero.padding(.top, 28)
                     Spacer(minLength: 44)
                     credentialsCard
-                    Text("Demo access only — any valid email and password will open the forecast.")
-                        .font(.footnote).foregroundStyle(.white.opacity(0.68))
-                        .fixedSize(horizontal: false, vertical: true).padding(.top, 18)
-                        .accessibilityIdentifier("login.demoNote")
                 }
                 .frame(maxWidth: 560, alignment: .leading).padding(.horizontal, 24).padding(.bottom, 28)
                 .opacity(hasAppeared || reduceMotion ? 1 : 0).offset(y: hasAppeared || reduceMotion ? 0 : 16)

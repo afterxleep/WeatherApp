@@ -11,6 +11,6 @@ filePatterns: ["WeatherApp/App/WeatherAppApp.swift", "WeatherApp/Models/City.swi
 
 The app launches into `DemoLoginView` from `WeatherAppApp` on every fresh process launch. It intentionally does not persist authentication or contact an authentication service.
 
-`DemoLoginState` starts with `demo@weather.app` and `forecast`. It accepts any syntactically valid, non-empty email and non-empty password; validation failures stay inline on the login view. A successful submission sets `isAuthenticated` and transitions to `MainWeatherView`.
+`DemoLoginState` starts with the email prefilled to `demo@weather.app` and the password empty. It accepts any syntactically valid email and any non-empty password — the password is never compared against a stored value, so there is no real credential. For manual and automated runs, use `demo@weather.app` / `demo`. Validation failures stay inline on the login view. A successful submission sets `isAuthenticated` and transitions to `MainWeatherView`.
 
 Focused contract coverage lives in `WeatherAppTests/CityTests.swift`.
