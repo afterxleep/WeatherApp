@@ -32,11 +32,11 @@ struct WeatherAppApp: App {
 }
 
 struct DemoLoginView: View {
-    @State private var state: DemoLoginState
+    @Binding private var state: DemoLoginState
     let onAuthenticated: () -> Void
 
-    init(state: DemoLoginState, onAuthenticated: @escaping () -> Void) {
-        _state = State(initialValue: state)
+    init(state: Binding<DemoLoginState>, onAuthenticated: @escaping () -> Void) {
+        _state = state
         self.onAuthenticated = onAuthenticated
     }
 
@@ -104,7 +104,10 @@ struct DemoLoginView: View {
         }
         .padding(22).background(.regularMaterial.opacity(0.72), in: RoundedRectangle(cornerRadius: 28, style: .continuous))
         .overlay { RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(.white.opacity(0.24), lineWidth: 1) }
-        .shadow(color: .black.opacity(0.24), radius: 26, y: 14).accessibilityIdentifier("login.credentialsCard")
+        .shadow(color: .black.opacity(0.24), radius: 26, y: 14)
+        // .contain keeps the card addressable without its identifier shadowing
+        // the fields and buttons inside it.
+        .accessibilityElement(children: .contain).accessibilityIdentifier("login.credentialsCard")
     }
 
     private func inputField<Content: View>(title: String, systemImage: String, field: Field, @ViewBuilder content: () -> Content) -> some View {
