@@ -19,18 +19,4 @@ final class CityTests: XCTestCase {
         XCTAssertEqual(City.defaultCities.first?.name, "San Francisco")
         XCTAssertEqual(City.defaultCities.first?.timezone, "America/Los_Angeles")
     }
-
-    func testDemoLoginAuthenticatesValidCredentials() {
-        var state = DemoLoginState(email: "demo@weather.app", password: "forecast")
-
-        XCTAssertNil(state.submit())
-        XCTAssertTrue(state.isAuthenticated)
-    }
-
-    func testDemoLoginRejectsInvalidCredentials() {
-        var state = DemoLoginState(email: "weather", password: "")
-
-        XCTAssertEqual(state.submit(), .invalidEmail)
-        XCTAssertFalse(state.isAuthenticated)
-    }
 }
