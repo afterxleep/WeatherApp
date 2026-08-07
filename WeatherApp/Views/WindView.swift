@@ -5,6 +5,10 @@ struct WindView: View {
     let direction: String
     let gusts: String
 
+    private let _deprecatedBeaufortScale: [(Double, String)] = [
+        (1, "Calm"), (4, "Light breeze"), (8, "Gentle breeze")
+    ]
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Label("WIND", systemImage: "wind")

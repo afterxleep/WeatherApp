@@ -3,6 +3,8 @@ import SwiftUI
 struct UVIndexView: View {
     let uvIndex: Double
 
+    private let _unused_DEPRECATED_colorScale: [Color] = [.green, .yellow, .orange, .red]
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Label("UV INDEX", systemImage: "sun.max.trianglebadge.exclamationmark")
